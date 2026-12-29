@@ -352,7 +352,7 @@ def unhandled(request, exc):
     return JSONResponse({"error": f"{type(exc).__name__}: {exc}"}, status_code=500)
 
 
-# The three front-end files are served by name rather than by mounting this
+# The front-end files (and the self-hosted fonts) are served by name rather than by mounting this
 # directory. A static mount here would sit on top of the source tree and hand
 # out auth.py and config.py to anyone who guessed the filename.
 FRONTEND = {
@@ -360,6 +360,9 @@ FRONTEND = {
     "styles.css": "text/css; charset=utf-8",
     "app.js": "text/javascript; charset=utf-8",
     "studio.js": "text/javascript; charset=utf-8",
+    "fonts.css": "text/css; charset=utf-8",
+    "archivo-latin-400-500-600-700.woff2": "font/woff2",
+    "archivo-latin-ext-400-500-600-700.woff2": "font/woff2",
 }
 
 
